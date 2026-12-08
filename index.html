@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desa Pinilih - Data Desa, Sejarah & Edukasi Tanah</title>
+    <meta name="description"
+        content="Informasi administrasi, sejarah Desa Pinilih dan edukasi pengelolaan tanah serta lahan.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Merriweather:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#beranda" class="logo">Desa Pinilih</a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+            <ul class="menu" id="menu">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#administrasi">Administrasi</a></li>
+                <li><a href="#tanah">Jenis Tanah</a></li>
+                <li><a href="#lahan">Lahan</a></li>
+                <li><a href="#sejarah">Sejarah</a></li>
+                <li><a href="#tempat">Tempat</a></li>
+                <li><a href="#peta">Peta</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#pencemaran">Pencemaran</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO / SELAMAT DATANG -->
+    <header class="hero" id="beranda">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="hero-isi">
+            <span class="lencana">Desa Pinilih · Kec. Dimembe, Minahasa Utara</span>
+            <h1>Selamat Datang di <span>Desa Pinilih</span></h1>
+            <p>Data administrasi desa dan panduan edukasi tanah &amp; lahan untuk warga: dari profil, kependudukan,
+                hingga cara mengelola lahan dengan bijak.</p>
+            <a href="#administrasi" class="tombol utama">Lihat Data Desa →</a>
+            <a href="#tanah" class="tombol garis">Edukasi</a>
+            <div class="hero-data" id="heroData"></div>
+        </div>
+        <div class="gelombang">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+                <path fill="#eef5ee" d="M0,40 C240,100 480,0 720,40 C960,80 1200,10 1440,50 L1440,90 L0,90 Z" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- ADMINISTRASI -->
+    <section id="administrasi" class="adm">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Data Desa</span>
+                <h2>Administrasi Desa Pinilih</h2>
+                <p>Profil, pemerintahan, kependudukan, dan penggunaan lahan desa.</p>
+            </div>
+
+            <div class="ringkas" id="ringkas"></div>
+
+            <div class="tab-nav">
+                <button class="chip aktif" data-tab="t-profil">Profil</button>
+                <button class="chip" data-tab="t-penduduk">Hortikultura</button>
+                <button class="chip" data-tab="t-ternak">Peternakan</button>
+                <button class="chip" data-tab="t-lahan">Penggunaan Lahan</button>
+            </div>
+
+            <div class="tab-isi aktif" id="t-profil">
+                <div class="profil-grid">
+                    <div class="kartu">
+                        <h3>Profil Desa</h3>
+                        <div id="profilDesa"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-isi" id="t-penduduk">
+
+                <div class="jaga-pilih" id="jgHort"></div>
+                <div class="tabel-wrap">
+                    <table class="data">
+                        <thead>
+                            <tr>
+                                <th>Jenis Tanaman</th>
+
+                                <th>Populasi Rumpun (ha)</th>
+                                <th>Panen Rumpun (ha)</th>
+                                <th>Produksi (ton)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbPenduduk"></tbody>
+                        <tfoot id="tfPenduduk"></tfoot>
+                    </table>
+                </div>
+                <div class="kartu" style="margin-top:1.5rem">
+                    <h3 id="jdlPop">Populasi Tanaman per Jenis</h3><br>
+                    <div id="barPenduduk"></div>
+                </div>
+                <div class="kartu" style="margin-top:1.5rem">
+                    <h3 id="jdlProd">Produksi per Jenis (ton)</h3><br>
+                    <div id="barProduksi"></div>
+                </div>
+            </div>
+
+            <div class="tab-isi" id="t-ternak">
+
+                <div class="jaga-pilih" id="jgTernak"></div>
+                <div class="tabel-wrap">
+                    <table class="data">
+                        <thead>
+                            <tr>
+                                <th>Jenis Ternak</th>
+                                <th>Jantan (ekor)</th>
+                                <th>Betina (ekor)</th>
+                                <th>Total (ekor)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbTernak"></tbody>
+                        <tfoot id="tfTernak"></tfoot>
+                    </table>
+                </div>
+                <div class="kartu" style="margin-top:1.5rem">
+                    <h3 id="jdlTernak">Populasi Ternak per Jenis</h3><br>
+                    <div id="barTernak"></div>
+                </div>
+            </div>
+
+            <div class="tab-isi" id="t-lahan">
+                <div class="kartu">
+                    <div class="donut-wrap">
+                        <div class="donut" id="donut">
+                            <div class="donut-isi"><b id="luasTotal">0</b><small>hektar</small></div>
+                        </div>
+                        <ul class="legenda" id="legendaLahan"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JENIS TANAH -->
+    <section id="tanah">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Pengetahuan Dasar</span>
+                <h2>Jenis Tanah</h2>
+                <p>Setiap tanah punya karakter berbeda. Kenali supaya tanaman yang dipilih tepat.</p>
+            </div>
+
+            <div class="alat">
+                <input type="text" id="cari" class="cari" placeholder="Cari jenis tanah atau tanaman...">
+            </div>
+            <div class="alat">
+                <button class="chip aktif" data-f="semua">Semua</button>
+                <button class="chip" data-f="sawah">Sawah</button>
+                <button class="chip" data-f="kebun">Kebun</button>
+                <button class="chip" data-f="kering">Lahan Kering</button>
+            </div>
+
+            <div class="grid" id="daftarTanah">
+                <div class="kartu reveal" data-k="sawah">
+                    <div class="swatch" style="background:#6d5a45"></div>
+                    <h3>Aluvial</h3>
+                    <p>Tanah subur hasil endapan sungai, bertekstur lempung hingga pasir halus, menyimpan air dengan
+                        baik.</p>
+                    <div class="subur">Tingkat kesuburan<div class="bar"><i data-w="90"></i></div>
+                    </div>
+                    <span class="label">Cocok: padi, jagung, sayuran</span>
+                </div>
+                <div class="kartu reveal" data-k="kebun">
+                    <div class="swatch" style="background:#a0522d"></div>
+                    <h3>Latosol</h3>
+                    <p>Tanah merah kecokelatan, cukup gembur, kandungan hara sedang. Perlu tambahan bahan organik.</p>
+                    <div class="subur">Tingkat kesuburan<div class="bar"><i data-w="65"></i></div>
+                    </div>
+                    <span class="label">Cocok: kelapa, kakao, cengkeh</span>
+                </div>
+                <div class="kartu reveal" data-k="kebun">
+                    <div class="swatch" style="background:#c68642"></div>
+                    <h3>Podsolik</h3>
+                    <p>Tanah agak masam dan kurang subur, mudah tererosi. Perlu pengapuran dan pupuk organik.</p>
+                    <div class="subur">Tingkat kesuburan<div class="bar"><i data-w="40"></i></div>
+                    </div>
+                    <span class="label">Cocok: karet, singkong, nanas</span>
+                </div>
+                <div class="kartu reveal" data-k="kering">
+                    <div class="swatch" style="background:#d9b77e"></div>
+                    <h3>Regosol</h3>
+                    <p>Tanah berpasir, sulit menahan air dan hara. Perlu bahan organik dan irigasi yang cukup.</p>
+                    <div class="subur">Tingkat kesuburan<div class="bar"><i data-w="35"></i></div>
+                    </div>
+                    <span class="label">Cocok: kelapa, semangka, ubi jalar</span>
+                </div>
+            </div>
+            <p class="kosong" id="kosong">Tidak ada hasil ditemukan.</p>
+
+            <!-- PROFIL TANAH -->
+            <div class="profil">
+                <div class="lapisan reveal">
+                    <div class="l1"><span>O · Serasah</span><small>sisa daun &amp; humus</small></div>
+                    <div class="l2"><span>A · Topsoil</span><small>paling subur</small></div>
+                    <div class="l3"><span>B · Subsoil</span><small>endapan mineral</small></div>
+                    <div class="l4"><span>C · Pelapukan</span><small>batuan lapuk</small></div>
+                    <div class="l5"><span>R · Batuan induk</span><small>dasar</small></div>
+                </div>
+                <div class="reveal">
+                    <h3>Mengenal Lapisan Tanah</h3>
+                    <p>Tanah tersusun dari lapisan-lapisan. Lapisan atas (topsoil) kaya humus dan menjadi tempat akar
+                        tanaman mencari makan. Itulah sebabnya <b>mencegah erosi</b> sangat penting: sekali topsoil
+                        hanyut, kesuburan butuh waktu sangat lama untuk pulih.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PEMANFAATAN LAHAN -->
+    <section id="lahan" class="alt">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Praktik Lapangan</span>
+                <h2>Pemanfaatan Lahan</h2>
+                <p>Setiap jenis lahan punya cara pengelolaan yang paling tepat.</p>
+            </div>
+            <div class="grid">
+                <div class="kartu reveal">
+                    <h3>Sawah</h3>
+                    <p>Cocok untuk padi. Atur irigasi dan pergiliran tanaman agar tanah tidak jenuh hama.</p>
+                </div>
+                <div class="kartu reveal">
+                    <h3>Kebun / Tegalan</h3>
+                    <p>Tanam kelapa dan kakao, dengan tumpang sari sayuran untuk tambahan penghasilan.</p>
+                </div>
+                <div class="kartu reveal">
+                    <h3>Pekarangan</h3>
+                    <p>Manfaatkan untuk sayur, tanaman obat keluarga, dan kompos rumah tangga.</p>
+                </div>
+                <div class="kartu reveal">
+                    <h3>Lahan Miring</h3>
+                    <p>Buat terasering atau tanam rumput penahan erosi agar tanah subur tidak hanyut.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEJARAH DESA -->
+    <section id="sejarah">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Riwayat Desa</span>
+                <h2>Sejarah Terbentuknya Desa Pinilih</h2>
+                <p>Dari Patani’in Winetin hingga menjadi Desa Pinilih.</p>
+            </div>
+            <div class="sejarah-isi" id="sejarahIsi"></div>
+            <div class="hut reveal">
+                <small>Hari Ulang Tahun Desa Pinilih</small>
+                <b>28 Juli 1914</b>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMPAT DI DESA -->
+    <section id="tempat">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Galeri</span>
+                <h2>Tempat-tempat di Desa Pinilih</h2>
+                <p>Mengenal lokasi penting dan sudut khas desa kita.</p>
+            </div>
+            <div class="slider reveal">
+                <button class="sl-btn prev" id="slPrev" aria-label="Sebelumnya">‹</button>
+                <div class="track" id="galeriTempat"></div>
+                <button class="sl-btn next" id="slNext" aria-label="Berikutnya">›</button>
+            </div>
+            <div class="sl-info"><span id="slNo">1 / 1</span></div>
+            <div class="dots" id="dotsTempat"></div>
+        </div>
+    </section>
+
+    <!-- PETA -->
+    <section id="peta" class="alt">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Lokasi</span>
+                <h2>Peta Desa Pinilih</h2>
+                <p>Tampilan satelit. Kecamatan Dimembe, Kabupaten Minahasa Utara, Sulawesi Utara.</p>
+            </div>
+            <div id="map" class="reveal"></div>
+            <div class="info-peta">
+                <span>Kantor Hukum Tua · 1.5095463, 125.0403341</span>
+                <a href="https://maps.app.goo.gl/AH72rM61CnJJvwfW8" target="_blank" rel="noopener"
+                    class="tombol hijau">Buka di Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Praktis</span>
+                <h2>Tips Pengelolaan Lahan</h2>
+                <p>Langkah sederhana menjaga tanah tetap subur.</p>
+            </div>
+            <div class="tips-list">
+                <div class="tip reveal">
+                    <div class="no">1</div>
+                    <div class="kartu">
+                        <p><b>Cek pH sebelum memupuk.</b> Sebagian besar tanaman pangan tumbuh baik di pH sekitar 6–7,
+                            tetapi ada tanaman yang lebih toleran tanah masam (misalnya nanas dan singkong). Dosis pupuk
+                            dan kapur sebaiknya mengikuti hasil uji tanah, bukan perkiraan.</p>
+                    </div>
+                </div>
+                <div class="tip reveal">
+                    <div class="no">2</div>
+                    <div class="kartu">
+                        <p><b>Tambahkan bahan organik.</b> Kompos, pupuk kandang, dan sisa tanaman memperbaiki struktur
+                            dan kehidupan tanah. Pada tanah masam, bahan organik juga membantu menaikkan pH dan
+                            menurunkan racun aluminium.</p>
+                    </div>
+                </div>
+                <div class="tip reveal">
+                    <div class="no">3</div>
+                    <div class="kartu">
+                        <p><b>Gilir tanaman.</b> Bergantian jenis tanaman (misalnya padi → palawija → kacang-kacangan)
+                            membantu memutus siklus hama dan penyakit, dan kacang-kacangan menambah nitrogen ke tanah.
+                        </p>
+                    </div>
+                </div>
+                <div class="tip reveal">
+                    <div class="no">4</div>
+                    <div class="kartu">
+                        <p><b>Jangan bakar jerami.</b> Pembakaran menghilangkan bahan organik dan menimbulkan asap.
+                            Kembalikan jerami ke sawah, langsung dibenamkan atau dijadikan kompos terlebih dahulu.
+                            Jerami banyak mengandung kalium dan silika.</p>
+                    </div>
+                </div>
+                <div class="tip reveal">
+                    <div class="no">5</div>
+                    <div class="kartu">
+                        <p><b>Lindungi tanah dari erosi.</b> Tanam penutup tanah atau beri mulsa saat musim hujan, dan
+                            buat terasering atau tanam rumput penahan di lahan miring supaya lapisan atas yang subur
+                            tidak hanyut.</p>
+                    </div>
+                </div>
+                <div class="tip reveal">
+                    <div class="no">6</div>
+                    <div class="kartu">
+                        <p><b>Daftarkan tanahmu lewat PTSL.</b> Program PTSL membantu pendaftaran tanah pertama kali di
+                            desa. Komponen yang dibiayai pemerintah (pengukuran, pemetaan, pemeriksaan riwayat tanah,
+                            dan penerbitan sertifikat) gratis. Tanyakan ke kantor desa apakah Desa Pinilih masuk target
+                            dan berapa biaya persiapan yang resmi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CEGAH PENCEMARAN -->
+    <section id="pencemaran" class="alt">
+        <div class="container">
+            <div class="judul reveal">
+                <span class="tag">Edukasi</span>
+                <h2>Cegah Pencemaran Tanah</h2>
+                <p>Tanah yang tercemar sulit dipulihkan dan bisa menurunkan hasil panen. Mencegah jauh lebih mudah
+                    daripada memperbaiki.</p>
+            </div>
+
+            <h3 class="sub reveal">Dari mana pencemaran datang?</h3>
+            <div class="grid">
+                <div class="kartu reveal">
+                    <h3>Pupuk &amp; pestisida berlebihan</h3>
+                    <p>Pemakaian berlebihan dan terus-menerus dapat membuat tanah makin masam dan kurang subur. Sisa
+                        pestisida juga bisa terbawa air ke sungai dan air tanah.</p>
+                </div>
+                <div class="kartu reveal">
+                    <h3>Sampah plastik &amp; anorganik</h3>
+                    <p>Plastik, kaleng, dan kemasan sulit terurai sehingga menumpuk di kebun, parit, dan pinggir sungai.
+                    </p>
+                </div>
+                <div class="kartu reveal">
+                    <h3>Limbah rumah tangga &amp; ternak</h3>
+                    <p>Kotoran dan sisa dapur yang menumpuk, serta limbah cair yang langsung dialirkan ke selokan atau
+                        sungai, ikut mencemari tanah dan air.</p>
+                </div>
+                <div class="kartu reveal">
+                    <h3>Limbah berbahaya (B3)</h3>
+                    <p>Kemasan pestisida, baterai, lampu, dan oli bekas termasuk limbah berbahaya yang tidak boleh
+                        dibuang atau dikubur sembarangan.</p>
+                </div>
+            </div>
+
+            <h3 class="sub reveal">Lakukan &amp; hindari</h3>
+            <div class="dua-kolom">
+                <div class="kartu lakukan reveal">
+                    <h3>Lakukan</h3>
+                    <ul class="cek">
+                        <li>Pupuk sesuai hasil uji tanah dan kebutuhan tanaman.</li>
+                        <li>Buat kompos dari sisa dapur dan jerami.</li>
+                        <li>Bilas wadah pestisida tiga kali, lalu air bilasan dipakai pada penyemprotan terakhir.</li>
+                        <li>Lubangi atau potong wadah kosong supaya tidak dipakai ulang, lalu kembalikan ke pemasok atau
+                            serahkan ke pengumpulan resmi.</li>
+                        <li>Simpan pestisida di tempat aman, jauh dari anak, makanan, dan sumur.</li>
+                        <li>Pilah sampah organik dan anorganik.</li>
+                    </ul>
+                </div>
+                <div class="kartu hindari reveal">
+                    <h3>Hindari</h3>
+                    <ul class="cek">
+                        <li>Menambah pupuk atau pestisida "asal banyak".</li>
+                        <li>Membakar wadah pestisida dan plastik di lahan.</li>
+                        <li>Memakai bekas wadah pestisida untuk menyimpan air, garam, atau makanan.</li>
+                        <li>Menyemprot dekat sumur, sungai, atau saluran air.</li>
+                        <li>Mengalirkan limbah cair rumah tangga langsung ke selokan atau sungai.</li>
+                        <li>Membuang sampah sembarangan di kebun atau parit.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lapor reveal">
+                <b>Menemukan pembuangan limbah mencurigakan?</b> Laporkan ke kantor desa, penyuluh pertanian (PPL), atau
+                dinas lingkungan hidup kabupaten.
+            </div>
+            <p class="sumber">Rujukan umum: publikasi Balai Penelitian Lingkungan Pertanian (Kementerian Pertanian) dan
+                panduan pengelolaan wadah agrokimia dari Rainforest Alliance. Aturan lokal dan dosis spesifik, tanyakan
+                ke penyuluh pertanian.</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <div class="judul">
+                <span class="tag">Tanya Jawab</span>
+                <h2>Pertanyaan Umum</h2>
+            </div>
+            <div class="faq">
+                <div class="tanya reveal"><button>Apa itu pH tanah?</button>
+                    <div class="jawab">pH menunjukkan tingkat keasaman tanah. Angka di bawah 7 berarti asam, 7 netral,
+                        dan di atas 7 basa. Sebagian besar tanaman pangan tumbuh baik di pH sekitar 6–7. Pada tanah yang
+                        lebih masam, sebagian unsur hara bisa menjadi kurang tersedia bagi tanaman.</div>
+                </div>
+                <div class="tanya reveal"><button>Bagaimana cara menyuburkan tanah yang kurang subur?</button>
+                    <div class="jawab">Tambahkan bahan organik seperti kompos, pupuk kandang, dan sisa tanaman, serta
+                        gilir tanaman dengan kacang-kacangan. Beri pupuk sesuai kebutuhan tanaman dan kondisi tanah.
+                        Untuk tanah masam, kapur pertanian atau dolomit dapat menaikkan pH, tetapi takarannya sebaiknya
+                        ditentukan dari hasil uji tanah.</div>
+                </div>
+                <div class="tanya reveal"><button>Di mana bisa menguji tanah secara akurat?</button>
+                    <div class="jawab">Hubungi penyuluh pertanian (PPL) atau dinas pertanian setempat. Mereka dapat
+                        membantu uji dengan perangkat uji tanah (PUTS untuk sawah, PUTK untuk lahan kering) atau
+                        mengarahkan ke laboratorium tanah untuk hasil yang lebih rinci. Alat uji pH di rumah hanya
+                        perkiraan kasar.</div>
+                </div>
+                <div class="tanya reveal"><button>Mengapa jerami sebaiknya tidak dibakar?</button>
+                    <div class="jawab">Pembakaran jerami mengurangi bahan organik tanah dan mencemari udara. Jerami yang
+                        dikembalikan ke sawah atau dijadikan kompos justru mengembalikan unsur hara, terutama kalium,
+                        serta memperbaiki kondisi fisik dan biologi tanah.</div>
+                </div>
+                <div class="tanya reveal"><button>Bagaimana mengurus sertifikat tanah?</button>
+                    <div class="jawab">Untuk tanah yang belum bersertifikat dan belum pernah didaftarkan, cara yang umum
+                        adalah ikut program PTSL. Syaratnya antara lain pemohon WNI dengan KTP dan KK, serta patok batas
+                        tanah terpasang. Prosesnya dimulai dari kantor desa (sosialisasi dan permohonan), lalu
+                        pengukuran dan pemeriksaan data oleh petugas, hingga sertifikat terbit. Jika desa belum masuk
+                        target PTSL, tanyakan pendaftaran biasa ke Kantor Pertanahan (BPN) kabupaten. Selalu tanyakan
+                        rincian biaya resmi di kantor desa.</div>
+                </div>
+            </div>
+            <p class="sumber">Rujukan: Kementerian ATR/BPN (program PTSL) dan lembaga penelitian Kementerian Pertanian.
+                Informasi ini panduan umum; untuk kondisi lahan dan aturan setempat, tanyakan ke penyuluh pertanian atau
+                kantor desa.</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+        <h2>Tanah Sehat, Panen Melimpah</h2>
+        <p>Mulai dari langkah kecil: kenali tanahmu, rawat dengan benar, dan wariskan lahan yang subur untuk generasi
+            berikutnya.</p>
+        <a href="#sejarah" class="tombol utama">Baca Sejarah Desa</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <b>Desa Pinilih</b> · Mahasiswa KKT Angkatan 150 Universitas Sam Ratunlangi </p>
+    </footer>
+
+    <button id="keAtas" aria-label="Ke atas">↑</button>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
