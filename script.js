@@ -92,9 +92,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // Tempat di desa. EDIT DI SINI: nama, ket (keterangan), foto (contoh: 'foto/kantor-desa.jpg').
         // Biarkan foto kosong ('') untuk menampilkan kotak placeholder.
         tempat: [
-            { nama: 'Kantor Hukum Tua', ket: 'Pusat pelayanan dan pemerintahan Desa Pinilih.', foto: 'foto/kantordesa.jpeg' },
-            { nama: 'SD GMIM 60 Pinilih', ket: 'Sekolah dasar di Jaga III Desa Pinilih.', foto: 'foto/sdgmim.png' },
-            { nama: 'Gereja Gmim Petra Pinilih', ket: 'Warga menanam tanaman obat di pekarangan rumah.', foto: 'foto/gmimpetra.png' },
+            { nama: 'Kantor Hukum Tua', foto: 'foto/kantordesa.jpeg' },
+            { nama: 'SD GMIM 60 Pinilih', foto: 'foto/sdgmim.png' },
+            { nama: 'Gereja Gmim Petra Pinilih', foto: 'foto/gmimpetra.png' },
             { nama: 'Bumi Perkemahan GPDI Pinilih', foto: 'foto/perkemahangpdi.png' },
             { nama: 'Poskesdes Pinilih', foto: 'foto/poskesdes.png' },
             { nama: 'Masjid Al-Jihad Pinilih', foto: 'foto/masjidaljihad.png' },
